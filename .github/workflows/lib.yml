@@ -1,0 +1,57 @@
+name: Rust lib CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["lib/**", ".github/workflows/lib-ci.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["lib/**", ".github/workflows/lib-ci.yml"]
+
+defaults:
+  run:
+    working-directory: ./lib
+
+env:
+    CARGO_TERM_COLOR: always
+    CARGO_INCREMENTAL: 0
+    RUSTFLAGS: "-C debuginfo=0 -D warnings"
+
+jobs:
+  fmt:
+    name: Check formatting
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cargo fmt --all -- --check
+    
+  clippy:
+    name: Run Clippy
+    runs-on: ubuntu-latest
+    needs: fmt
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: lib
+
+      - run: cargo clippy --workspace --all-targets --locked
+
+  test:
+    name: Run tests (${{ matrix.os }})
+    needs: fmt
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: lib
+
+      - name: Run tests
+        run: cargo test --workspace --locked
