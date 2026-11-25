@@ -3,10 +3,10 @@ name: Rust lib CI
 on:
   push:
     branches: [main]
-    paths: ["lib/**", ".github/workflows/lib-ci.yml"]
+    paths: ["lib/**", ".github/workflows/lib.yml"]
   pull_request:
     branches: [main]
-    paths: ["lib/**", ".github/workflows/lib-ci.yml"]
+    paths: ["lib/**", ".github/workflows/lib.yml"]
 
 defaults:
   run:
