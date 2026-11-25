@@ -1,0 +1,12 @@
+[package]
+name = "stahlwerk_ffi"
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+stahlwerk_dsp.workspace = true

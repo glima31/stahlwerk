@@ -1,0 +1,12 @@
+[workspace]
+resolver = "3"
+members = ["dsp", "ffi"]
+
+[workspace.package]
+authors = ["Guilherme Lima <oss@glima31.dev>"]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+stahlwerk_dsp = { path = "dsp" }
