@@ -1,0 +1,13 @@
+[package]
+name = "stahlwerk_engine"
+authors.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+stahlwerk_dsp.workspace = true
+stahlwerk_seq.workspace = true

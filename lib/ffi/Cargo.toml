@@ -9,4 +9,4 @@ license.workspace = true
 crate-type = ["staticlib"]
 
 [dependencies]
-stahlwerk_dsp.workspace = true
+stahlwerk_engine.workspace = true

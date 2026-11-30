@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["dsp", "ffi"]
+members = ["dsp", "engine", "ffi", "seq"]
 
 [workspace.package]
 authors = ["Guilherme Lima <oss@glima31.dev>"]
@@ -20,3 +20,5 @@ panic = "deny"
 
 [workspace.dependencies]
 stahlwerk_dsp = { path = "dsp" }
+stahlwerk_engine = { path = "engine" }
+stahlwerk_seq = { path = "seq" }

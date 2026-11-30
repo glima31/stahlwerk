@@ -7,8 +7,20 @@ name = "stahlwerk_dsp"
 version = "0.1.0"
 
 [[package]]
-name = "stahlwerk_ffi"
+name = "stahlwerk_engine"
 version = "0.1.0"
 dependencies = [
  "stahlwerk_dsp",
+ "stahlwerk_seq",
 ]
+
+[[package]]
+name = "stahlwerk_ffi"
+version = "0.1.0"
+dependencies = [
+ "stahlwerk_engine",
+]
+
+[[package]]
+name = "stahlwerk_seq"
+version = "0.1.0"
