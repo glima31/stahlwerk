@@ -13,5 +13,10 @@ panic = "abort"
 lto = true
 codegen-units = 1
 
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
 [workspace.dependencies]
 stahlwerk_dsp = { path = "dsp" }
